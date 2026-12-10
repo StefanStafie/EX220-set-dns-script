@@ -1,0 +1,15 @@
+services:
+  router-dns-keeper:
+    build: .
+    container_name: router-dns-keeper
+    restart: unless-stopped
+
+    network_mode: host
+
+    environment:
+      ROUTER_URL: "http://192.168.1.1"
+      ROUTER_PASSWORD: "${ROUTER_PASSWORD}"
+      CHECK_INTERVAL: "3600"
+
+    volumes:
+      - ./logs:/app/logs
